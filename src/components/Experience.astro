@@ -1,0 +1,254 @@
+---
+const proyectos = [
+	{
+		tipo: 'empresa',
+		rol: 'Desarrollador Web FullStack / Tester QA',
+		empresa: 'GISENALabs',
+		periodo: 'Enero 2023 — Enero 2025',
+		descripcion:
+			'Construcción de proyectos web escalables, implementación de pruebas automatizadas, integración de tecnologías de IA y gestión de infraestructura de TI dentro de un equipo orientado a la mejora continua.',
+		tech: ['Laravel', 'Livewire', 'MySQL', 'PHP', 'Tailwind CSS', 'Git', 'PHPUnit'],
+		logros: [
+			'Desarrollo de proyectos web escalables y estables',
+			'Implementación de pruebas automatizadas y control de calidad',
+			'Integración de tecnologías de IA y gestión de infraestructura',
+		],
+	},
+	{
+		tipo: 'personal',
+		rol: 'Desarrollador Web FullStack',
+		empresa: 'Sistema de Inventario · Proyecto personal',
+		periodo: 'Septiembre 2025 — Actualidad',
+		descripcion:
+			'Desarrollo de un sistema de inventario enfocado en la automatización de procesos, la estabilidad del software y la mejora continua del control de stock.',
+		tech: ['Laravel', 'Livewire', 'MySQL', 'Tailwind CSS'],
+		logros: [
+			'Automatización de procesos de control de inventario',
+			'Arquitectura limpia y código mantenible',
+			'Orientación a la mejora continua del producto',
+		],
+	},
+	{
+		tipo: 'freelance',
+		rol: 'Desarrollador Web FullStack Laboratorios / Tester QA / Consultor',
+		empresa: 'GISENALabs · Freelance',
+		periodo: 'Julio 2026 — Actualidad',
+		descripcion:
+			'Consultoría y desarrollo FullStack para laboratorios: implementación de pruebas automatizadas, integración de IA y asesoría técnica orientada a resultados.',
+		tech: ['PHP', 'Laravel', 'Livewire', 'Bruno', 'Postman', 'Git'],
+		logros: [
+			'Desarrollo FullStack y asesoría técnica para laboratorios',
+			'Pruebas automatizadas y control de calidad',
+			'Automatización e integración de tecnologías de IA',
+		],
+	},
+];
+
+const chips = [
+	{ id: 'todos', label: 'Todas' },
+	{ id: 'empresa', label: 'Empresa' },
+	{ id: 'personal', label: 'Personal' },
+	{ id: 'freelance', label: 'Freelance' },
+];
+---
+
+<section id="experiencia" class="py-24 sm:py-32">
+	<div class="mx-auto w-full max-w-6xl px-5 sm:px-8" x-data="projectsTabs">
+		<div class="flex flex-wrap items-end justify-between gap-6">
+			<div>
+				<p class="section-label">01 · experiencia</p>
+				<h2 class="section-title">Experiencia &amp; Proyectos</h2>
+			</div>
+
+			<div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar proyectos">
+				{chips.map((chip) => (
+					<button
+						type="button"
+						role="tab"
+						:aria-selected={"activo === '" + chip.id + "'"}
+						@click={"cambiar('" + chip.id + "')"}
+						class={
+							'rounded-md border px-3.5 py-1.5 font-mono text-xs transition-colors' +
+							(chip.id === 'todos'
+								? ''
+								: '')
+						}
+						:class={
+							"activo === '" +
+							chip.id +
+							"' ? 'border-accent/70 bg-accent-soft text-ink' : 'border-edge text-body hover:border-faint hover:text-ink'"
+						}
+					>
+						{chip.label}
+					</button>
+				))}
+			</div>
+		</div>
+
+		<div class="mx-auto mt-12 flex max-w-3xl flex-col gap-8" id="proyectos">
+			{proyectos.map((p, index) => (
+				<article
+					class="card group relative overflow-hidden p-6 sm:p-8"
+					x-data="cardModal"
+					x-show={"activo === 'todos' || activo === '" + p.tipo + "'"}
+					x-transition:enter="transition duration-300 ease-out"
+					x-transition:enter-start="opacity-0 scale-[0.98]"
+					x-transition:enter-end="opacity-100 scale-100"
+					data-reveal
+				>
+					<span
+						class="pointer-events-none absolute right-6 top-6 font-mono text-xs text-faint"
+						aria-hidden="true"
+					>
+						{String(index + 1).padStart(2, '0')}
+					</span>
+
+					<p class="pr-10 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
+						{p.rol}
+					</p>
+
+					<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+						<span class="font-mono text-sm text-accent">{p.empresa}</span>
+						<span class="text-xs text-faint">{p.periodo}</span>
+					</div>
+
+					<p class="mt-4 text-sm leading-relaxed text-body">{p.descripcion}</p>
+
+					<ul class="mt-5 flex flex-wrap gap-2">
+						{p.tech.map((t) => (
+							<li class="chip">{t}</li>
+						))}
+					</ul>
+
+					<button
+						type="button"
+						class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-all hover:gap-3"
+						@click="abierto = true"
+					>
+						Ver detalles
+						<svg
+							class="icon h-4 w-4"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M7 17 17 7" />
+							<path d="M7 7h10v10" />
+						</svg>
+					</button>
+
+					<div
+						x-cloak
+						x-show="abierto"
+						x-transition:enter="transition ease-out duration-250"
+						x-transition:enter-start="opacity-0"
+						x-transition:enter-end="opacity-100"
+						x-transition:leave="transition ease-in duration-200"
+						x-transition:leave-start="opacity-100"
+						x-transition:leave-end="opacity-0"
+						class="fixed inset-0 z-50 flex items-center justify-center p-4"
+						role="dialog"
+						aria-modal="true"
+						@click.self="abierto = false"
+						@keydown.escape.window="abierto = false"
+					>
+						<div class="absolute inset-0 bg-black/75" @click="abierto = false"></div>
+
+						<div
+							class="relative z-10 w-full max-w-lg rounded-2xl border border-edge bg-surface p-7 shadow-card"
+						>
+							<button
+								type="button"
+								class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-md border border-edge text-body transition-colors hover:border-accent/60 hover:text-ink"
+								aria-label="Cerrar detalles"
+								@click="abierto = false"
+							>
+								<svg
+									class="h-4 w-4"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									aria-hidden="true"
+								>
+									<path d="M6 6l12 12" />
+									<path d="M18 6L6 18" />
+								</svg>
+							</button>
+
+							<p class="font-mono text-xs text-accent">{p.empresa}</p>
+							<h3 class="mt-1 pr-10 text-xl font-semibold text-ink">{p.rol}</h3>
+							<p class="mt-1 font-mono text-xs text-faint">{p.periodo}</p>
+
+							<p class="mt-4 text-sm leading-relaxed text-body">{p.descripcion}</p>
+
+							<h4 class="mt-6 font-mono text-xs uppercase tracking-wider text-faint">
+								Aportes
+							</h4>
+							<ul class="mt-3 space-y-2">
+								{p.logros.map((logro) => (
+									<li class="flex items-start gap-2.5 text-sm text-body">
+										<span class="mt-2 h-px w-3 flex-shrink-0 bg-accent" aria-hidden="true"></span>
+										{logro}
+									</li>
+								))}
+							</ul>
+
+							<ul class="mt-6 flex flex-wrap gap-2">
+								{p.tech.map((t) => (
+									<li class="chip">{t}</li>
+								))}
+							</ul>
+
+							<div class="mt-7 flex items-center justify-between gap-3 border-t border-edge/70 pt-5">
+								<a
+									href="https://github.com/LuisLuna24"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center gap-1.5 text-sm font-medium text-body transition-colors hover:text-ink"
+								>
+									<svg
+										class="icon h-4 w-4"
+										viewBox="0 0 24 24"
+										fill="currentColor"
+										aria-hidden="true"
+									>
+										<path
+											d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+										/>
+									</svg>
+									GitHub
+								</a>
+
+								<div class="flex items-center gap-3">
+									{p.tipo === 'personal' && (
+										<a
+											href="https://github.com/LuisLuna24"
+											target="_blank"
+											rel="noopener noreferrer"
+											class="text-sm font-medium text-accent hover:text-accent-strong"
+										>
+											Ver en GitHub →
+										</a>
+									)}
+									<button
+										type="button"
+										class="btn-primary !h-9 !px-4 !text-xs"
+										@click="abierto = false"
+									>
+										Cerrar
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</section>

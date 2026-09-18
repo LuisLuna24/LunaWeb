@@ -1,0 +1,104 @@
+---
+const grados = [
+	{
+		titulo: 'Ing. en Sistemas Computacionales',
+		centro: 'Tecnológico de Estudios Superiores de Ixtapaluca',
+		anio: 'Egresado 2025',
+		icono: 'graduacion',
+	},
+	{
+		titulo: 'Certificate B1 of English',
+		centro: 'Tecnológico de Estudios Superiores de Ixtapaluca',
+		anio: 'Egresado 2024',
+		icono: 'idioma',
+	},
+	{
+		titulo: 'Sistemas digitales avanzados para la computación y el diseño gráfico',
+		centro: 'CCPM plantel Chalco',
+		anio: 'Egresado 2019',
+		icono: 'cpu',
+	},
+];
+---
+
+<section id="educacion" class="border-t border-edge/70 py-24 sm:py-32">
+	<div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+		<p class="section-label">02 · educación</p>
+		<h2 class="section-title">Educación &amp; Certificaciones</h2>
+
+		<div class="mt-12 grid gap-6 md:grid-cols-3">
+			{grados.map((g) => (
+				<article class="card flex flex-col p-6 sm:p-8" data-reveal>
+					<span
+						class="flex h-11 w-11 items-center justify-center rounded-lg border border-accent/40 bg-accent-soft text-accent"
+						aria-hidden="true"
+					>
+						{
+							g.icono === 'graduacion' ? (
+								<svg
+									class="icon"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M22 10 12 5 2 10l10 5 10-5Z" />
+									<path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5" />
+									<path d="M22 10v6" />
+								</svg>
+							) : g.icono === 'idioma' ? (
+								<svg
+									class="icon"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<circle cx="12" cy="12" r="10" />
+									<path d="M2 12h20" />
+									<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+								</svg>
+							) : (
+								<svg
+									class="icon"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<rect x="4" y="4" width="16" height="16" rx="2" />
+									<rect x="9" y="9" width="6" height="6" />
+									<path d="M9 2v2" />
+									<path d="M15 2v2" />
+									<path d="M9 20v2" />
+									<path d="M15 20v2" />
+									<path d="M2 9h2" />
+									<path d="M2 15h2" />
+									<path d="M20 9h2" />
+									<path d="M20 15h2" />
+								</svg>
+							)
+						}
+					</span>
+
+					<h3 class="mt-5 text-base font-semibold leading-snug text-ink">{g.titulo}</h3>
+					<p class="mt-2 text-sm text-body">{g.centro}</p>
+
+					<p class="mt-auto pt-5">
+						<span
+							class="inline-flex rounded-md border border-edge bg-surface px-2.5 py-1 font-mono text-[11px] text-body"
+						>
+							{g.anio}
+						</span>
+					</p>
+				</article>
+			))}
+		</div>
+	</div>
+</section>

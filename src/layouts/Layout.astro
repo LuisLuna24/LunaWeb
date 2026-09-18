@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+
+const title = 'Luis Luna | Ingeniero en Sistemas Computacionales';
+const description =
+  'Ingeniero en Sistemas Computacionales y Desarrollador Web FullStack & Tester QA. Especialista en desarrollo web escalable, integración de tecnologías de IA y automatización.';
+const canonical = 'https://lunaweb.com.mx';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Luis Eduardo Luna Ojeda" />
+		<meta name="theme-color" content="#0d0e12" />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:site_name" content="LunaWeb · Luis Luna" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<script is:inline>
+			document.addEventListener('alpine:init', () => {
+				Alpine.data('mobileNav', () => ({ abierto: false }));
+
+				Alpine.data('projectsTabs', () => ({
+					activo: 'todos',
+					cambiar(tipo) {
+						this.activo = tipo;
+						window.setTimeout(
+							() => window.__lunaRefreshScroll && window.__lunaRefreshScroll(),
+							80
+						);
+					},
+				}));
+
+				Alpine.data('cardModal', () => ({ abierto: false }));
+
+				Alpine.data('copyChip', (texto) => ({
+					copiado: false,
+					texto,
+					copiar() {
+						navigator.clipboard.writeText(this.texto).then(() => {
+							this.copiado = true;
+							window.setTimeout(() => (this.copiado = false), 1800);
+						});
+					},
+				}));
+			});
+		</script>
+	</head>
+	<body class="bg-base font-sans text-ink antialiased">
+		<div class="bg-aurora" aria-hidden="true"></div>
+		<slot />
+	</body>
+</html>

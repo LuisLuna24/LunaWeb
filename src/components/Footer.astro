@@ -1,0 +1,243 @@
+---
+const quickLinks = [
+	{ href: "#experiencia", label: "Experiencia" },
+	{ href: "#proyectos", label: "Proyectos" },
+	{ href: "#educacion", label: "Educación" },
+	{ href: "#habilidades", label: "Habilidades" },
+];
+---
+
+<footer id="contacto" class="border-t border-edge/70">
+	<div class="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+		<p class="section-label">04 · contacto</p>
+		<h2 class="section-title">¿Tienes un proyecto en mente?</h2>
+		<p class="mt-4 max-w-xl text-sm leading-relaxed text-body">
+			Construyamos algo estable, eficiente y escalable. Escríbeme por
+			correo, teléfono o a través de GitHub.
+		</p>
+
+		<div class="mt-12 grid gap-6 md:grid-cols-2">
+			<div class="card border-edge/90 bg-card-light p-6 sm:p-8">
+				<p
+					class="font-mono text-xs uppercase tracking-wider text-faint"
+				>
+					correo /
+				</p>
+				<div class="mt-4 flex items-center justify-between gap-4">
+					<a
+						href="mailto:eduarlun4@gmail.com"
+						class="font-mono text-sm text-ink transition-colors hover:text-accent"
+					>
+						eduarlun4@gmail.com
+					</a>
+					<button
+						type="button"
+						x-data="copyChip('eduarlun4@gmail.com')"
+						class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md border border-edge text-body transition-colors hover:border-accent/60 hover:text-ink"
+						:aria-label="copiado ? 'Correo copiado' : 'Copiar correo'"
+						@click="copiar()"
+					>
+						<svg
+							x-show="!copiado"
+							class="h-4 w-4"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<rect x="9" y="9" width="12" height="12" rx="2"
+							></rect>
+							<path
+								d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+							></path>
+						</svg>
+						<svg
+							x-cloak
+							x-show="copiado"
+							class="h-4 w-4 text-accent"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M20 6 9 17l-5-5"></path>
+						</svg>
+					</button>
+				</div>
+				<p
+					x-cloak
+					x-show="copiado"
+					x-transition.opacity
+					class="mt-2 font-mono text-xs text-accent"
+				>
+					¡Correo copiado!
+				</p>
+			</div>
+
+			<div class="card border-edge/90 bg-card-light p-6 sm:p-8">
+				<p
+					class="font-mono text-xs uppercase tracking-wider text-faint"
+				>
+					teléfono /
+				</p>
+				<div class="mt-4 flex items-center justify-between gap-4">
+					<a
+						href="tel:+525610683465"
+						class="font-mono text-sm text-ink transition-colors hover:text-accent"
+					>
+						56-10-68-34-65
+					</a>
+					<button
+						type="button"
+						x-data="copyChip('56-10-68-34-65')"
+						class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md border border-edge text-body transition-colors hover:border-accent/60 hover:text-ink"
+						:aria-label="copiado ? 'Teléfono copiado' : 'Copiar teléfono'"
+						@click="copiar()"
+					>
+						<svg
+							x-show="!copiado"
+							class="h-4 w-4"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<rect x="9" y="9" width="12" height="12" rx="2"
+							></rect>
+							<path
+								d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+							></path>
+						</svg>
+						<svg
+							x-cloak
+							x-show="copiado"
+							class="h-4 w-4 text-accent"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M20 6 9 17l-5-5"></path>
+						</svg>
+					</button>
+				</div>
+				<p
+					x-cloak
+					x-show="copiado"
+					x-transition.opacity
+					class="mt-2 font-mono text-xs text-accent"
+				>
+					¡Teléfono copiado!
+				</p>
+			</div>
+
+			<div class="card border-edge/90 bg-card-light p-6 sm:p-8">
+				<p
+					class="font-mono text-xs uppercase tracking-wider text-faint"
+				>
+					ubicación /
+				</p>
+				<p class="mt-4 text-sm text-ink">Ciudad de México</p>
+				<p class="mt-2 font-mono text-xs text-faint">
+					Cédula Profesional: 15714133
+				</p>
+			</div>
+
+			<div class="card border-edge/90 bg-card-light p-6 sm:p-8">
+				<p
+					class="font-mono text-xs uppercase tracking-wider text-faint"
+				>
+					enlaces /
+				</p>
+				<div class="mt-4 space-y-3">
+					<a
+						href="https://github.com/LuisLuna24"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group flex items-center gap-3 text-sm text-body transition-colors hover:text-ink"
+					>
+						<svg
+							class="icon h-4 w-4 text-faint transition-colors group-hover:text-accent"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path
+								d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+							></path>
+						</svg>
+						github.com/LuisLuna24
+					</a>
+					<a
+						href="https://lunaweb.com.mx"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group flex items-center gap-3 text-sm text-body transition-colors hover:text-ink"
+					>
+						<svg
+							class="icon h-4 w-4 text-faint transition-colors group-hover:text-accent"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="10"></circle>
+							<path d="M2 12h20"></path>
+							<path
+								d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"
+							></path>
+						</svg>
+						lunaweb.com.mx
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="border-t border-edge/60">
+		<div
+			class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8"
+		>
+			<div class="flex items-center gap-2 font-mono text-xs text-faint">
+				<span
+					class="h-1.5 w-1.5 rounded-full bg-accent"
+					aria-hidden="true"></span>
+				© {new Date().getFullYear()} Luis Eduardo Luna Ojeda
+			</div>
+
+			<nav
+				class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+			>
+				{
+					quickLinks.map((link) => (
+						<a
+							href={link.href}
+							class="text-xs font-medium text-body transition-colors hover:text-ink"
+						>
+							{link.label}
+						</a>
+					))
+				}
+			</nav>
+
+			<p class="font-mono text-[11px] text-faint">
+				astro · tailwind · gsap · alpine
+			</p>
+		</div>
+	</div>
+</footer>
